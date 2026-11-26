@@ -97,8 +97,15 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 .controls{display:flex;gap:12px;align-items:stretch}
 .controls .next{flex:1;min-height:72px;font-size:24px;border-radius:20px}
 .overlay{position:absolute;inset:0;background:rgba(5,7,10,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
-.overlay-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;width:100%;text-align:center}
+  display:flex;align-items:flex-start;justify-content:center;padding:20px;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;width:100%;text-align:center;margin:auto}
+.meter{height:12px;border-radius:99px;background:#0e121a;border:1px solid var(--line);overflow:hidden;margin:14px 0 4px}
+#mic-meter{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--accent2));border-radius:99px}
+#mic-test-audio{width:100%;margin-top:10px}
+.ver{margin:0 0 8px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.08em}
+a.btn{text-decoration:none}
+.fatal{position:fixed;inset:0;z-index:80;background:rgba(5,7,10,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.fatal .overlay-card{max-width:440px}
 .overlay-card h2{margin:0 0 8px;font-size:22px}
 .overlay-card p{color:#c3c9d6;margin:0 0 6px}
 

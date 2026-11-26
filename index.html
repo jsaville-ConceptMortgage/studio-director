@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Studio Director</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -46,14 +46,18 @@
         <button id="btn-test-voice" class="btn">▶ Test voice</button>
         <label class="switch"><input type="checkbox" id="opt-mute"><i></i><span>Mute (text only)</span></label>
       </div>
-      <label class="switch"><input type="checkbox" id="opt-pause" checked><i></i><span>Pause recording while a question is spoken</span></label>
-      <label class="switch"><input type="checkbox" id="opt-live"><i></i><span>Live director cues <small id="live-note">(experimental)</small></span></label>
+      <label class="switch" id="pause-row"><input type="checkbox" id="opt-pause" checked><i></i><span id="pause-label">Pause recording while a question is spoken</span></label>
+      <label class="switch" id="live-row"><input type="checkbox" id="opt-live"><i></i><span>Live director cues <small id="live-note">(experimental, off by default)</small></span></label>
       <p id="live-warn" class="hint hidden">Live cues use speech recognition at the same time as recording. On some phones this can mute or cut the recorded audio, so do a 10-second test first.</p>
+      <p id="live-ios" class="hint hidden">Live cues stay off on iPhone so the microphone is free for the video. The transcript is filled in later.</p>
     </div>
 
     <div class="spacer"></div>
   </div>
-  <div class="dock"><button id="btn-start" class="btn primary huge" disabled>Open camera &amp; start</button></div>
+  <div class="dock">
+    <p class="ver">Studio Director v2</p>
+    <button id="btn-start" class="btn primary huge" disabled>Open camera &amp; start</button>
+  </div>
 </section>
 
 <!-- ============ 2. SHOOT ============ -->
@@ -91,6 +95,11 @@
       <div class="overlay-card">
         <h2>Ready when you are</h2>
         <p>Prop your phone up. I'll ask each question out loud, then you answer. Tap <b>Next</b> (or swipe up) when you're done with an answer.</p>
+        <div class="meter" aria-hidden="true"><div id="mic-meter"></div></div>
+        <p id="mic-meter-label" class="hint">Mic level — say something and watch the bar</p>
+        <button id="btn-test-mic" class="btn" type="button">Test mic (3 seconds)</button>
+        <audio id="mic-test-audio" controls playsinline class="hidden"></audio>
+        <p id="mic-test-msg" class="hint"></p>
         <div class="row center">
           <button id="btn-flip" class="btn">🔄 Flip camera</button>
           <button id="btn-back" class="btn">← Back</button>
@@ -128,10 +137,11 @@
     <div class="card">
       <div class="card-head"><h2>Send to Studio - Content</h2></div>
       <p class="hint">Share the video and markers file together, then drop both into your Studio - Content chat in the Grok Bot app. Keep this page open until it's sent.</p>
-      <button id="btn-share" class="btn primary huge">Share video + markers</button>
+      <button id="btn-share" class="btn primary huge" type="button">Share video + markers</button>
+      <p class="hint">If share isn’t available, tap the download links. On iPhone, Share is the reliable way to send the video.</p>
       <div class="row wrap">
-        <button id="btn-dl-video" class="btn">⬇ Video</button>
-        <button id="btn-dl-markers" class="btn">⬇ Markers JSON</button>
+        <a id="btn-dl-video" class="btn" download href="#">⬇ Video</a>
+        <a id="btn-dl-markers" class="btn" download href="#">⬇ Markers JSON</a>
       </div>
       <div class="row wrap">
         <button id="btn-copy" class="btn">Copy markers text</button>
@@ -147,11 +157,19 @@
         <button id="btn-new" class="btn">New questions</button>
       </div>
     </div>
+    <p class="ver">Studio Director v2</p>
     <div class="spacer"></div>
   </div>
 </section>
 
 <div id="toast" class="toast hidden"></div>
-<script src="app.js"></script>
+<div id="fatal" class="fatal hidden" role="alertdialog" aria-labelledby="fatal-title">
+  <div class="overlay-card">
+    <h2 id="fatal-title">Something went wrong</h2>
+    <p id="fatal-msg"></p>
+    <button id="btn-reset" class="btn primary huge" type="button">Reset</button>
+  </div>
+</div>
+<script src="app.js?v=2"></script>
 </body>
 </html>

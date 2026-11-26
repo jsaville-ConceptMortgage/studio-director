@@ -30,7 +30,7 @@ The URL you get is `{DIRECTOR_URL}` in `STUDIO_ADDON.txt`.
 4. **Finish.** You get a preview, then **Share video + markers** (Web Share sheet: choose Messages, Files, or whichever route gets them into the Grok Bot app chat with Studio - Content), or **Download** both, or **Copy markers text**. Keep the page open until it's sent. The recording lives in memory only.
 
 ### Optional: live director cues
-A toggle (off by default, only shown where `SpeechRecognition` exists, i.e. Chrome, Edge, Safari) live-transcribes you and shows light cues: *Wrap it up*, *Too long*, filler-word count (um, uh, like, you know, basically, literally, actually...), and *Slow down*. It also stores a rough transcript per answer in the markers. **Caveat:** speech recognition and video recording share the microphone, and on some phones (notably iPhone) turning it on can mute or cut the recorded audio. Do a 10-second test before trusting it. Studio re-transcribes everything with faster-whisper anyway, so you lose nothing by leaving it off.
+A toggle (off by default, and never on iPhone or iPad, where speech recognition fights the microphone) live-transcribes you on desktop and Android and shows light cues: *Wrap it up*, *Too long*, filler-word count (um, uh, like, you know, basically, literally, actually...), and *Slow down*. It also stores a rough transcript per answer in the markers. **Caveat:** speech recognition and video recording share the microphone, and on some phones (notably iPhone) turning it on can mute or cut the recorded audio. Do a 10-second test before trusting it. Studio re-transcribes everything with faster-whisper anyway, so you lose nothing by leaving it off.
 
 ## Markers JSON
 ```json
